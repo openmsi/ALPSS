@@ -61,6 +61,7 @@ _ALL_KNOWN = (
     set(_ALWAYS_REQUIRED)
     | set(_OPTIONAL)
     | {k for keys in _REQUIRED_BY_MODE.values() for k in keys}
+    | {"optical_delay"}
 )
 
 _START_TIME_MODES = {"otsu", "iq", "cusum"}

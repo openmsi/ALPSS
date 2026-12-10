@@ -84,7 +84,6 @@ def alpss_multipoint(inputs):
             multipoint_metadata=multipoint_metadata,
             file_input_type=file_input_type,
             probe_index=probe_index,
-            optical_delay=optical_delay[probe_number],
         )
 
         logger.info(
@@ -100,6 +99,7 @@ def alpss_multipoint(inputs):
                 filepath=filepath,
                 multipoint_probe=probe_number,
                 lam=tar_lam,
+                optical_delay=optical_delay[probe_number],
             )
 
             if refine:

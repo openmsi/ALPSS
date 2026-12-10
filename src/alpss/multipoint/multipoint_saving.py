@@ -111,7 +111,8 @@ def save_combined_series(results, probe_numbers, filepath, out_files_dir, optica
         _, items = result
         df = items["inputs"][0].copy()
         df.insert(0, "probe_number", probe_num)
-        df.insert(1, "optical_delay", optical_delay.get(probe_num, 0.0))
+        if "optical_delay" not in df:
+            df.insert(1, "optical_delay", optical_delay.get(probe_num, 0.0))
         inputs_frames.append(df)
     if inputs_frames:
         pd.concat(inputs_frames, ignore_index=True).to_csv(

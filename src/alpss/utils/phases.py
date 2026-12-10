@@ -56,6 +56,12 @@ def run_velocity_phase(**inputs) -> tuple:
         logger.info("Carrier frequency: %.6e Hz", cen)
         vel_out["cen"] = cen
 
+        # DOI detection uses a local time origin; align its outputs afterward.
+        delay = float(inputs.get("optical_delay", 0.0))
+        for key in ("time", "t", "t_start_detected", "t_start_corrected",
+                    "t_doi_start", "t_doi_end"):
+            sdf_out[key] = sdf_out[key] - delay
+
         cf_out = carrier_filter(sdf_out, cen, **inputs)
         logger.info("Carrier filter applied")
         vel_out["cf_out"] = cf_out
